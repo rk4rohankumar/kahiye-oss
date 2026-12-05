@@ -1,0 +1,13 @@
+{
+  "name": "unknown_phone_unmatched",
+  "description": "+919000000099 is reserved: every tenant must answer it as unmatched, with 200 {\"found\": false} or 404.",
+  "phone": "+919000000099",
+  "signature": "valid",
+  "expect": {
+    "status_in": [
+      200,
+      404
+    ],
+    "body": "unmatched"
+  }
+}

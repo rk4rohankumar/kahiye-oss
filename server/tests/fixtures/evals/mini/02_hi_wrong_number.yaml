@@ -1,0 +1,11 @@
+name: 02_hi_wrong_number
+scenarios:
+  - name: main
+    turns:
+      - user: "आपने गलत नंबर लगाया है, यहाँ ऐसा कोई नहीं रहता।"
+        expect:
+          - event: function_call
+            within_ms: 15000
+            calls:
+              - name: end_call
+                args: {reason: wrong_number}

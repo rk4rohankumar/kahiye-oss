@@ -1,0 +1,13 @@
+{
+  "name": "stale_timestamp_rejected",
+  "description": "A correctly signed request whose t is 10 minutes old is rejected with 401 or 403 (the tolerance is 5 minutes).",
+  "phone": "+919000000001",
+  "signature": "stale",
+  "expect": {
+    "status_in": [
+      401,
+      403
+    ],
+    "body": "any"
+  }
+}

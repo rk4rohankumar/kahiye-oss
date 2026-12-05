@@ -1,0 +1,24 @@
+[project]
+name = "kahiye-spike-1a"
+version = "0.0.0"
+description = "THROWAWAY real-carrier spike for sub-project 1a. Never imported by product code; deleted in sub-project 1c."
+requires-python = "==3.13.*"
+dependencies = [
+  "pipecat-ai[anthropic,sarvam,silero,websocket]==1.12.0",
+  "plivo==4.63.0",
+  "fastapi==0.141.1",
+  "uvicorn==0.54.0",
+  "httpx==0.28.1",
+  "python-dotenv==1.2.3",
+]
+
+[dependency-groups]
+dev = ["pytest==9.1.1", "pytest-asyncio==1.4.0"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["."]

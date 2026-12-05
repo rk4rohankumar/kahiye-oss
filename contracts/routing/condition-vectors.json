@@ -1,0 +1,114 @@
+{
+  "about": "Shared condition vectors: the server (tests/unit/routing/test_condition_vectors.py) and the web editor (web/tests/unit/routing.test.ts) must agree on depth, leaf count and validity. `not` counts as a level. Every condition is in the editor's canonical form, so fromApi then toApi returns it unchanged.",
+  "vectors": [
+    {
+      "name": "single leaf at the top",
+      "condition": {"field": "call.direction", "op": "eq", "value": "inbound"},
+      "depth": 1, "leaves": 1, "valid": true
+    },
+    {
+      "name": "spec example",
+      "condition": {"all": [
+        {"field": "call.direction", "op": "eq", "value": "inbound"},
+        {"field": "callee.attributes.segment", "op": "eq", "value": "premium"}
+      ]},
+      "depth": 2, "leaves": 2, "valid": true
+    },
+    {
+      "name": "negated leaf",
+      "condition": {"not": {"field": "callee.found", "op": "exists"}},
+      "depth": 2, "leaves": 1, "valid": true
+    },
+    {
+      "name": "negated group",
+      "condition": {"not": {"any": [
+        {"field": "call.weekday", "op": "weekday_in", "value": ["sat", "sun"]},
+        {"field": "call.local_time", "op": "time_between", "value": ["22:00", "06:00"]}
+      ]}},
+      "depth": 3, "leaves": 2, "valid": true
+    },
+    {
+      "name": "group inside a group",
+      "condition": {"all": [
+        {"field": "call.direction", "op": "eq", "value": "outbound"},
+        {"any": [
+          {"field": "contact.calls_count", "op": "between", "value": [1, 5]},
+          {"field": "callee.found", "op": "missing"}
+        ]}
+      ]},
+      "depth": 3, "leaves": 3, "valid": true
+    },
+    {
+      "name": "negated group inside a group",
+      "condition": {"all": [
+        {"field": "call.direction", "op": "eq", "value": "inbound"},
+        {"not": {"any": [
+          {"field": "lookup.outcome", "op": "in", "value": ["timeout", "error"]},
+          {"field": "callee.language", "op": "eq", "value": "hi-IN"}
+        ]}}
+      ]},
+      "depth": 4, "leaves": 3, "valid": false
+    },
+    {
+      "name": "all, any, not, all, leaf",
+      "condition": {"all": [{"any": [{"not": {"all": [
+        {"field": "callee.found", "op": "eq", "value": true},
+        {"field": "callee.language", "op": "eq", "value": "en-IN"}
+      ]}}]}]},
+      "depth": 5, "leaves": 2, "valid": false
+    },
+    {
+      "name": "twenty leaves",
+      "condition": {"any": [
+        {"field": "contact.calls_count", "op": "eq", "value": 1},
+        {"field": "contact.calls_count", "op": "eq", "value": 2},
+        {"field": "contact.calls_count", "op": "eq", "value": 3},
+        {"field": "contact.calls_count", "op": "eq", "value": 4},
+        {"field": "contact.calls_count", "op": "eq", "value": 5},
+        {"field": "contact.calls_count", "op": "eq", "value": 6},
+        {"field": "contact.calls_count", "op": "eq", "value": 7},
+        {"field": "contact.calls_count", "op": "eq", "value": 8},
+        {"field": "contact.calls_count", "op": "eq", "value": 9},
+        {"field": "contact.calls_count", "op": "eq", "value": 10},
+        {"field": "contact.calls_count", "op": "eq", "value": 11},
+        {"field": "contact.calls_count", "op": "eq", "value": 12},
+        {"field": "contact.calls_count", "op": "eq", "value": 13},
+        {"field": "contact.calls_count", "op": "eq", "value": 14},
+        {"field": "contact.calls_count", "op": "eq", "value": 15},
+        {"field": "contact.calls_count", "op": "eq", "value": 16},
+        {"field": "contact.calls_count", "op": "eq", "value": 17},
+        {"field": "contact.calls_count", "op": "eq", "value": 18},
+        {"field": "contact.calls_count", "op": "eq", "value": 19},
+        {"field": "contact.calls_count", "op": "eq", "value": 20}
+      ]},
+      "depth": 2, "leaves": 20, "valid": true
+    },
+    {
+      "name": "twenty-one leaves",
+      "condition": {"any": [
+        {"field": "contact.calls_count", "op": "eq", "value": 1},
+        {"field": "contact.calls_count", "op": "eq", "value": 2},
+        {"field": "contact.calls_count", "op": "eq", "value": 3},
+        {"field": "contact.calls_count", "op": "eq", "value": 4},
+        {"field": "contact.calls_count", "op": "eq", "value": 5},
+        {"field": "contact.calls_count", "op": "eq", "value": 6},
+        {"field": "contact.calls_count", "op": "eq", "value": 7},
+        {"field": "contact.calls_count", "op": "eq", "value": 8},
+        {"field": "contact.calls_count", "op": "eq", "value": 9},
+        {"field": "contact.calls_count", "op": "eq", "value": 10},
+        {"field": "contact.calls_count", "op": "eq", "value": 11},
+        {"field": "contact.calls_count", "op": "eq", "value": 12},
+        {"field": "contact.calls_count", "op": "eq", "value": 13},
+        {"field": "contact.calls_count", "op": "eq", "value": 14},
+        {"field": "contact.calls_count", "op": "eq", "value": 15},
+        {"field": "contact.calls_count", "op": "eq", "value": 16},
+        {"field": "contact.calls_count", "op": "eq", "value": 17},
+        {"field": "contact.calls_count", "op": "eq", "value": 18},
+        {"field": "contact.calls_count", "op": "eq", "value": 19},
+        {"field": "contact.calls_count", "op": "eq", "value": 20},
+        {"field": "contact.calls_count", "op": "eq", "value": 21}
+      ]},
+      "depth": 2, "leaves": 21, "valid": false
+    }
+  ]
+}

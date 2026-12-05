@@ -1,0 +1,208 @@
+{
+  "$defs": {
+    "FallbackVoice": {
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "const": "eleven_flash_v2_5",
+          "default": "eleven_flash_v2_5",
+          "title": "Model",
+          "type": "string"
+        },
+        "provider": {
+          "const": "elevenlabs",
+          "default": "elevenlabs",
+          "title": "Provider",
+          "type": "string"
+        },
+        "stability": {
+          "default": 0.75,
+          "maximum": 1.0,
+          "minimum": 0.75,
+          "title": "Stability",
+          "type": "number"
+        },
+        "style": {
+          "default": 0.0,
+          "maximum": 0,
+          "minimum": 0,
+          "title": "Style",
+          "type": "number"
+        },
+        "voice_id": {
+          "title": "Voice Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "voice_id"
+      ],
+      "title": "FallbackVoice",
+      "type": "object"
+    },
+    "Honorific": {
+      "additionalProperties": false,
+      "properties": {
+        "position": {
+          "enum": [
+            "prefix",
+            "suffix"
+          ],
+          "title": "Position",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "position",
+        "text"
+      ],
+      "title": "Honorific",
+      "type": "object"
+    },
+    "Voice": {
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "const": "bulbul:v3",
+          "default": "bulbul:v3",
+          "title": "Model",
+          "type": "string"
+        },
+        "pace": {
+          "anyOf": [
+            {
+              "maximum": 2.0,
+              "minimum": 0.5,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pace"
+        },
+        "provider": {
+          "const": "sarvam",
+          "default": "sarvam",
+          "title": "Provider",
+          "type": "string"
+        },
+        "speaker": {
+          "minLength": 1,
+          "title": "Speaker",
+          "type": "string"
+        },
+        "temperature": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.01,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Temperature"
+        }
+      },
+      "required": [
+        "speaker"
+      ],
+      "title": "Voice",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "address_style": {
+      "enum": [
+        "formal",
+        "informal",
+        "first_name",
+        "title_surname"
+      ],
+      "title": "Address Style",
+      "type": "string"
+    },
+    "display_name": {
+      "minLength": 1,
+      "title": "Display Name",
+      "type": "string"
+    },
+    "fallback_voice": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FallbackVoice"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "greeting_style": {
+      "default": {},
+      "patternProperties": {
+        "^[a-z]{2,3}-[A-Z]{2}$": {
+          "type": "string"
+        }
+      },
+      "title": "Greeting Style",
+      "type": "object"
+    },
+    "honorifics": {
+      "default": {},
+      "patternProperties": {
+        "^[a-z]{2,3}-[A-Z]{2}$": {
+          "$ref": "#/$defs/Honorific"
+        }
+      },
+      "title": "Honorifics",
+      "type": "object"
+    },
+    "languages": {
+      "items": {
+        "pattern": "^[a-z]{2,3}-[A-Z]{2}$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Languages",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "tone": {
+      "title": "Tone",
+      "type": "string"
+    },
+    "voice_by_language": {
+      "patternProperties": {
+        "^[a-z]{2,3}-[A-Z]{2}$": {
+          "$ref": "#/$defs/Voice"
+        }
+      },
+      "title": "Voice By Language",
+      "type": "object"
+    }
+  },
+  "required": [
+    "display_name",
+    "tone",
+    "languages",
+    "address_style",
+    "voice_by_language"
+  ],
+  "title": "PersonaConfig",
+  "type": "object"
+}

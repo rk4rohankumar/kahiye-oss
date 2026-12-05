@@ -1,0 +1,10 @@
+name: 09_hl_bye
+scenarios:
+  - name: main
+    turns:
+      - user: "Theek hai, bas itna hi tha. Thank you, bye."
+        expect:
+          - event: function_call
+            within_ms: 15000
+            calls:
+              - name: end_call

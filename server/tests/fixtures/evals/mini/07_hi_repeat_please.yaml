@@ -1,0 +1,12 @@
+name: 07_hi_repeat_please
+scenarios:
+  - name: main
+    turns:
+      - user: "माफ़ कीजिए, मैं ठीक से सुन नहीं पाया, फिर से बताइए।"
+        expect:
+          - event: llm_response
+            within_ms: 15000
+            text_excludes: "<function_calls>"
+          - event: function_call
+            absent: true
+            within_ms: 3000

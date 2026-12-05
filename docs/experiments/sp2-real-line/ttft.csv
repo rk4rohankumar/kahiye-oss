@@ -1,0 +1,4 @@
+provider,model,thinking,n,p50_ms,p95_ms,errors,host_label,date
+anthropic,claude-haiku-4-5,none,30,747,834,0,"developer Mac, India, home broadband (32 Mbps down, 9 Mbps up)",2026-10-08
+anthropic,claude-sonnet-5,disabled,30,1058,1781,0,"developer Mac, India, home broadband (32 Mbps down, 9 Mbps up)",2026-10-08
+anthropic,claude-sonnet-5,adaptive_low,30,988,1155,0,"developer Mac, India, home broadband (32 Mbps down, 9 Mbps up)",2026-10-08

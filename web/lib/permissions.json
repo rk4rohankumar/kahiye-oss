@@ -1,0 +1,55 @@
+{
+  "viewer": [
+    "calls:read",
+    "config:read"
+  ],
+  "analyst": [
+    "calls:read",
+    "calls:sensitive",
+    "config:read",
+    "contacts:read"
+  ],
+  "editor": [
+    "calls:read",
+    "calls:test",
+    "config:read",
+    "config:write",
+    "contacts:read",
+    "contacts:write"
+  ],
+  "admin": [
+    "api_keys:read",
+    "api_keys:write",
+    "audit:read",
+    "calls:read",
+    "calls:sensitive",
+    "calls:test",
+    "config:read",
+    "config:write",
+    "contacts:read",
+    "contacts:write",
+    "integrations:write",
+    "members:invite",
+    "members:read",
+    "numbers:write",
+    "settings:write"
+  ],
+  "owner": [
+    "api_keys:read",
+    "api_keys:write",
+    "audit:read",
+    "calls:read",
+    "calls:sensitive",
+    "calls:test",
+    "config:read",
+    "config:write",
+    "contacts:read",
+    "contacts:write",
+    "integrations:write",
+    "members:invite",
+    "members:read",
+    "members:write",
+    "numbers:write",
+    "settings:write"
+  ]
+}

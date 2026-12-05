@@ -1,0 +1,5 @@
+Subject: Your kahiye account is temporarily locked
+
+There were too many failed sign-in attempts on your kahiye account, so sign-in is locked until $until.
+
+If this was not you, reset your password after the lock ends.

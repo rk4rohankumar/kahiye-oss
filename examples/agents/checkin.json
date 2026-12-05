@@ -1,0 +1,41 @@
+{
+  "slug": "checkin",
+  "name": "Check-in",
+  "config": {
+    "purpose": "service",
+    "disclosure_purpose": {
+      "hi-IN": "aapka haal-chaal jaanne ke liye",
+      "en-IN": "a quick check-in on how you are"
+    },
+    "directions": ["inbound", "outbound"],
+    "mode": "simple",
+    "languages": {"default": "hi-IN", "allowed": ["hi-IN", "en-IN"], "code_switch": "hinglish"},
+    "instructions": "You are checking in with a customer on how their service has been. Keep every reply to one or two short sentences, listen more than you talk, and never promise refunds or changes.",
+    "goals": [
+      {"id": "rating", "text": "Ask how their service has been and save it as good, okay or poor."},
+      {"id": "needs", "text": "Ask whether they need anything else; offer the front desk if they do.", "required": false}
+    ],
+    "tools": {"builtins": {"transfer_to_human": true, "switch_language": true}},
+    "fields": [
+      {
+        "key": "rating",
+        "type": "enum",
+        "enum_values": ["good", "okay", "poor"],
+        "description": "How the customer rates their service",
+        "collect_in_call": true
+      }
+    ],
+    "outcomes": [
+      {"key": "checked_in", "description": "The customer rated their service"},
+      {"key": "needs_follow_up", "description": "The customer asked for help or rated the service poor"}
+    ],
+    "transfer": {
+      "targets": [
+        {"label": "Front desk", "e164": "+919000000005", "hours": "24x7"},
+        {"label": "Urgent line", "e164": "+919000000004", "hours": "24x7", "urgent": true}
+      ]
+    },
+    "escalation": {"enabled": true, "warm_transfer": true},
+    "turn_profile": null
+  }
+}

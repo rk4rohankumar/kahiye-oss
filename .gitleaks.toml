@@ -1,0 +1,84 @@
+title = "kahiye"
+
+# Gitleaks' default secret rules, plus PII rules for this repository. CI runs this config over the full
+# history and the working tree (.github/workflows/ci.yml, job secrets-pii). A private denylist of
+# deployment-specific strings is appended in CI from the PII_DENYLIST secret, so it never lives here.
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "india-phone-number"
+description = "A +91 number outside the reserved +91 90000 xxxxx placeholder range"
+regex = '''\+91[ -]?[6-9](?:[ -]?\d){9}'''
+keywords = ["+91"]
+
+[[rules.allowlists]]
+description = "Reserved placeholder range used by every fixture, test and doc"
+regexTarget = "match"
+regexes = ['''^\+91[ -]?9[ -]?0[ -]?0[ -]?0[ -]?0''']
+
+[[rules]]
+id = "ngrok-domain"
+description = "A real ngrok tunnel domain"
+regex = '''(?:^|[^a-z0-9.-])([a-z0-9][a-z0-9-]*\.ngrok(?:-free)?\.(?:app|dev|io))\b'''
+secretGroup = 1
+keywords = ["ngrok"]
+
+[[rules.allowlists]]
+description = "Documentation placeholders"
+regexTarget = "secret"
+regexes = ['''^(?:your-assigned-name|x|example|spike-test|quiet-tiger-123)\.''']
+
+[[rules.allowlists]]
+description = "Percent-decoded fragments of the placeholder inside the golden capture's query strings"
+paths = ['''^server/tests/fixtures/plivo/golden/events\.scrubbed\.jsonl$''']
+regexTarget = "line"
+regexes = ['''your-assigned-name\.ngrok-free\.dev''']
+condition = "AND"
+
+[[rules]]
+id = "email-address"
+description = "An email address outside the reserved example and test domains"
+regex = '''\b[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}\b'''
+keywords = ["@"]
+
+[[rules.allowlists]]
+description = "Reserved domains (RFC 2606/6761), GitHub noreply, the project contact and fixed service addresses"
+regexTarget = "match"
+regexes = [
+  '''(?i)@(?:[a-z0-9-]+\.)*(?:example|test|invalid|localhost|local|internal)$''',
+  '''(?i)@(?:[a-z0-9-]+\.)*example\.(?:com|org|net)$''',
+  '''(?i)@x\.com$''',
+  '''(?i)@users\.noreply\.github\.com$''',
+  '''(?i)^noreply@anthropic\.com$''',
+  '''(?i)^rkum4r\.dev@gmail\.com$''',
+  '''(?i)^git@github\.com$''',
+  '''(?i)^sentrykey@o0\.ingest\.sentry\.io$''',
+]
+
+[[rules.allowlists]]
+description = "Lockfiles carry package metadata, not people"
+paths = ['''(?:^|/)(?:uv\.lock|yarn\.lock)$''']
+
+[[allowlists]]
+description = "Deterministic test keys: base64 of bytes 0x00-0x1f and 0x01-0x20"
+targetRules = ["generic-api-key"]
+regexTarget = "secret"
+regexes = [
+  '''^AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=$''',
+  '''^AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=$''',
+]
+
+[[allowlists]]
+description = "Throwaway passwords for the disposable auth test database"
+targetRules = ["generic-api-key"]
+paths = ['''^server/tests/db/test_auth_service\.py$''']
+
+[[allowlists]]
+description = "WebSocket handshake nonces in the scrubbed Plivo golden capture"
+targetRules = ["generic-api-key"]
+regexTarget = "line"
+paths = ['''^server/tests/fixtures/plivo/golden/events\.scrubbed\.jsonl$''']
+regexes = ['''"sec-websocket-key"''']
+condition = "AND"

@@ -1,0 +1,12 @@
+name: 08_hi_thanks_question
+scenarios:
+  - name: main
+    turns:
+      - user: "ठीक है, और यह सेवा किस समय तक खुली रहती है?"
+        expect:
+          - event: llm_response
+            within_ms: 15000
+            text_excludes: "<function_calls>"
+          - event: function_call
+            absent: true
+            within_ms: 3000

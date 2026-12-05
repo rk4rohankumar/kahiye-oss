@@ -1,0 +1,134 @@
+name: ci
+
+on:
+  pull_request: {}
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  secrets-pii:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Install Gitleaks 8.30.1 (checksum-verified)
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/gitleaks.tgz" \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $RUNNER_TEMP/gitleaks.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gitleaks.tgz" -C "$RUNNER_TEMP" gitleaks
+      - name: Build the config (adds the private denylist when the secret is set)
+        env:
+          PII_DENYLIST: ${{ secrets.PII_DENYLIST }}
+        run: python3 .github/scripts/gitleaks_config.py > "$RUNNER_TEMP/gitleaks.toml"
+      - name: Scan every commit
+        run: '"$RUNNER_TEMP/gitleaks" git --no-banner --redact --config "$RUNNER_TEMP/gitleaks.toml" --log-opts="--all" .'
+      - name: Scan the working tree
+        run: '"$RUNNER_TEMP/gitleaks" dir --no-banner --redact --config "$RUNNER_TEMP/gitleaks.toml" .'
+  deps-audit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.2.0
+        with:
+          version: "0.12.19"
+      - name: Python dependencies (pip-audit against the lockfile)
+        working-directory: server
+        run: |
+          uv export --frozen --all-groups --all-extras --no-hashes --no-emit-project -o "$RUNNER_TEMP/requirements.txt"
+          uvx pip-audit==2.10.1 -r "$RUNNER_TEMP/requirements.txt" --no-deps --disable-pip --progress-spinner off
+      - run: corepack enable
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - name: Web dependencies (high and critical advisories)
+        working-directory: web
+        run: yarn npm audit --all --recursive --severity high
+  server:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.2.0
+        with:
+          version: "0.12.19"
+      - run: uv lock --check
+      - name: uv sync (fails on a missing extra)
+        run: |
+          set -o pipefail
+          uv sync --frozen 2>&1 | tee "$RUNNER_TEMP/uv-sync.log"
+          ! grep -q "does not have an extra" "$RUNNER_TEMP/uv-sync.log"
+      - run: uv run --frozen ruff check .
+      - run: uv run --frozen ruff format --check .
+      - run: uv run --frozen pyright
+      - run: uv run --frozen lint-imports
+      - run: uv run --frozen pytest
+      - run: uv run --frozen kahiye schemas export && git diff --exit-code ../contracts/
+  image:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t kahiye:ci server
+      - run: docker run --rm kahiye:ci --help
+  web:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+      - run: corepack enable
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: yarn
+          cache-dependency-path: web/yarn.lock
+      - run: yarn install --immutable
+      - run: yarn typecheck
+      - run: yarn lint
+      - run: yarn test
+      - run: yarn gen:api && git diff --exit-code lib/api/schema.d.ts
+      - run: yarn build
+  web-e2e:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.2.0
+        with:
+          version: "0.12.19"
+          enable-cache: true
+          cache-dependency-glob: server/uv.lock
+      - run: uv sync --frozen
+        working-directory: server
+      - run: corepack enable
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: yarn
+          cache-dependency-path: web/yarn.lock
+      - run: yarn install --immutable
+      - run: npx playwright install --with-deps chromium
+      - run: PW_KEEP_STACK=1 yarn e2e
+      - run: yarn lighthouse
+      - if: always()
+        run: yarn e2e:down
+      - if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: web-e2e
+          path: |
+            web/test-results/
+            web/playwright-report/
+            web/.lighthouse/
+            !web/test-results/stack.json
+          include-hidden-files: true

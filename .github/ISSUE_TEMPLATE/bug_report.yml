@@ -1,0 +1,67 @@
+name: Bug report
+description: Something in Kahiye doesn't work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Security problems go through private reporting (see SECURITY.md), not here.
+        Don't paste API keys, real phone numbers, recordings, transcripts or hostnames. Replace them with placeholders.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - api
+        - engine (live calls)
+        - worker (background jobs)
+        - web dashboard
+        - contracts / tenant integration
+        - setup / docs
+        - not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: call-path
+    attributes:
+      label: How were you calling?
+      options:
+        - Not call-related
+        - Browser test call (WebRTC)
+        - Real phone call (Plivo)
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Relevant log lines from the api, engine or worker, with secrets and numbers redacted.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Commit
+      description: Output of `git rev-parse --short HEAD`.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: macOS 15, Colima, Node 24, Chrome 140

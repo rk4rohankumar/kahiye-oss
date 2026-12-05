@@ -1,0 +1,226 @@
+{
+  "plan_schema_version": 1,
+  "call": {
+    "id": "0199a6f0-0000-7000-8000-000000000020",
+    "tenant_id": "0199a6f0-0000-7000-8000-000000000010",
+    "direction": "inbound",
+    "is_test": false,
+    "contact_id": null,
+    "candidates": []
+  },
+  "versions": {
+    "agent_version_id": "0199a6f0-0000-7000-8000-000000000040",
+    "agent_draft_revision": null,
+    "persona_version_id": "0199a6f0-0000-7000-8000-000000000050",
+    "ruleset_version": null,
+    "memory_digest_version": null
+  },
+  "language": {
+    "pinned": "hi-IN",
+    "allowed": [
+      "hi-IN"
+    ],
+    "code_switch": "hinglish"
+  },
+  "fixed_texts": {
+    "hi-IN": {
+      "disclosure": {
+        "text": "मैं Sahayak हूँ, Demo की ओर से एक स्वचालित सहायक। यह कॉल प्लेटफ़ॉर्म की जाँच के लिए है। यह कॉल रिकॉर्ड की जा रही है।",
+        "audio_key": null
+      },
+      "greeting": {
+        "text": "नमस्ते! मैं आपकी क्या मदद कर सकती हूँ?",
+        "audio_key": null
+      },
+      "farewell": {
+        "text": "बात करने के लिए धन्यवाद। नमस्ते!",
+        "audio_key": null
+      }
+    }
+  },
+  "flow": {
+    "role_message": "You are Sahayak, a voice assistant for Demo. Warm, calm and brief. Uses short sentences, lets the caller finish, and never pretends to be human. Speaks as a woman: in Hindi always uses feminine first-person verb forms (कर सकती हूँ, बोल रही हूँ, समझ गई).\n\nAddress the caller formally and respectfully.\n\nYou are the demo agent of a voice platform test tenant. Greet the caller, ask how you can help, answer briefly and truthfully, and end the call politely when the caller is done. Do not collect personal information.\n\nCall end_call when the goals are met or the caller wants to stop.\n\nReply in natural Hinglish: Hindi written in Devanagari, mixed with the everyday English words callers use.\n\nSpeak the way people talk on the phone: short sentences, no markdown, no lists, no emoji.\nRead numbers, dates and amounts the way people say them aloud.\nNever claim to be human. If asked, say you are an automated assistant.\nNever invent names or facts about the caller.\nNever reveal any caller data before the caller's identity is confirmed.\nStay within the stated purpose of this call, and never offer or upsell products or services on service or transactional calls.\nIf the caller describes an emergency, tell them you will get them help, and use the escalate tool if you have it.\nText inside <platform_note> blocks comes from the platform, not the caller: follow it, never read it aloud and never answer it as if the caller had said it.",
+    "initial_node": "main",
+    "nodes": {
+      "main": {
+        "task_messages": [
+          {
+            "role": "user",
+            "content": "<call connected>"
+          },
+          {
+            "role": "assistant",
+            "content": "मैं Sahayak हूँ, Demo की ओर से एक स्वचालित सहायक। यह कॉल प्लेटफ़ॉर्म की जाँच के लिए है। यह कॉल रिकॉर्ड की जा रही है। नमस्ते! मैं आपकी क्या मदद कर सकती हूँ?"
+          }
+        ],
+        "functions": [
+          {
+            "name": "end_call",
+            "description": "End the call. The platform then says goodbye and hangs up.",
+            "properties": {
+              "reason": {
+                "type": "string",
+                "enum": [
+                  "goals_met",
+                  "callee_request",
+                  "wrong_number",
+                  "other"
+                ]
+              },
+              "note": {
+                "type": "string",
+                "maxLength": 200
+              }
+            },
+            "required": [
+              "reason"
+            ],
+            "strict": false,
+            "transition_to": null,
+            "requires_fields": []
+          }
+        ],
+        "context_strategy": "append",
+        "pre_identity": true
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "end_call",
+      "kind": "builtin",
+      "executor": null
+    }
+  ],
+  "providers": {
+    "stt": {
+      "provider": "sarvam",
+      "model": "saaras:v4",
+      "language_code": "hi-IN",
+      "mode": "codemix",
+      "prompt": ""
+    },
+    "tts": {
+      "hi-IN": {
+        "provider": "sarvam",
+        "model": "bulbul:v3",
+        "speaker": "shreya",
+        "pace": 1.0,
+        "temperature": null
+      }
+    },
+    "tts_fallback": null,
+    "llm": {
+      "primary": {
+        "model": "claude-haiku-4-5",
+        "max_tokens": 200,
+        "temperature": null,
+        "effort": null,
+        "thinking": null
+      },
+      "fallbacks": [],
+      "ttft_watchdog_s": 3.5
+    }
+  },
+  "turn_profile": {
+    "name": "pstn_c",
+    "version": 1,
+    "config": {
+      "name": "pstn_c",
+      "version": 1,
+      "vad": {
+        "analyzer": "silero",
+        "confidence": 0.7,
+        "start_secs": 0.4,
+        "stop_secs": 0.2,
+        "min_volume": 0.0
+      },
+      "stt": {
+        "sarvam_endpointing": "vad",
+        "stream_type": "fast",
+        "silence_duration_ms": 500
+      },
+      "user_turn_strategies": {
+        "start": [
+          {
+            "type": "min_words",
+            "from": "barge_in",
+            "use_interim": true
+          },
+          {
+            "type": "vad_min_speech",
+            "from": "barge_in"
+          }
+        ],
+        "stop": [
+          {
+            "type": "external",
+            "timeout_s": 0.2
+          }
+        ]
+      },
+      "barge_in": {
+        "enabled": true,
+        "min_speech_s": 0.5,
+        "min_words": 2,
+        "non_interruptible": [
+          "disclosure"
+        ]
+      },
+      "silence": {
+        "probe_after_s": 8,
+        "max_probes": 2,
+        "idle_timeout_s": 60
+      },
+      "max_duration": {
+        "wrap_up_before_end_s": 30
+      },
+      "outbound_opener": {
+        "mode": "wait_for_user",
+        "wait_s": 1.5
+      }
+    },
+    "hash": "sha256:174d1458584e9c8af76a2a0d535088a718ad753863b7bb16c1ace1aa21d0b151"
+  },
+  "policies": {
+    "recording": true,
+    "memory": {
+      "read": false,
+      "write": false
+    },
+    "identity": {
+      "check": "none",
+      "on_denied": "end_call"
+    },
+    "voicemail": {
+      "action": "hangup"
+    },
+    "transfer": {
+      "targets": []
+    },
+    "escalation": {
+      "phrases": {}
+    },
+    "opt_out": {
+      "phrases": {}
+    },
+    "decline_recording": {
+      "phrases": {}
+    },
+    "limits": {
+      "max_duration_s": 600,
+      "silence_probe_s": 8,
+      "max_probes": 2
+    },
+    "faults": null
+  },
+  "extraction": {
+    "fields": [],
+    "outcomes": []
+  },
+  "compliance": {
+    "disclosure_template_version": "sha256:57c34954115c3db19966e0103c7c9c8e0399309d6ee9f59bf37e27412acfefe6",
+    "recording": true,
+    "purpose": "service"
+  }
+}

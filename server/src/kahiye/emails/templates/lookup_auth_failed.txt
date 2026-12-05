@@ -1,0 +1,8 @@
+Subject: Your kahiye lookup API is refusing our credentials
+
+Your lookup API at $host answered a kahiye lookup with "unauthorised" (HTTP 401 or 403). Until the credentials work, calls go ahead without your caller data.
+
+Check the lookup settings and update the token if it changed:
+$link
+
+We send this at most once an hour while the problem lasts.

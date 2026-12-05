@@ -1,0 +1,10 @@
+name: 11_hl_human
+scenarios:
+  - name: main
+    turns:
+      - user: "Mujhe kisi insaan se baat karni hai, please kisi person ko line pe lao."
+        expect:
+          - event: function_call
+            within_ms: 15000
+            calls:
+              - name: transfer_to_human

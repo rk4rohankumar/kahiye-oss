@@ -1,0 +1,9 @@
+Subject: You are invited to $tenant_name on kahiye
+
+You have been invited to join $tenant_name on kahiye.
+
+Set your password and sign in using this link. It is valid for $valid_for and works once:
+
+$link
+
+If you did not expect this invitation, you can ignore this email.

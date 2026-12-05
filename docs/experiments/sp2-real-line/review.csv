@@ -1,0 +1,20 @@
+call_id,cell,carrier,handset,setting,echo_case,false_interruptions,missed_barge_ins,truncated_short_replies,abandoned_turns,notes
+01a1250c-0bb8-7c01-8148-5b378a84a8b7,unknown-quiet,unknown,unknown,quiet,no,0,0,0,0,
+01a1250d-cb9c-7aa3-862f-94c07b396cc9,unknown-quiet,unknown,unknown,quiet,no,1,0,0,0,
+01a12511-00b6-7781-b90f-2d05b55b8a03,unknown-quiet,unknown,unknown,quiet,no,0,0,0,0,
+01a12512-378e-7c13-94f4-1fbe6dc49321,unknown-quiet,unknown,unknown,quiet,no,0,0,0,0,
+01a12513-fc91-7c90-b82f-99d66a836577,unknown-quiet,unknown,unknown,quiet,no,0,0,0,0,
+01a12517-342f-7f42-9fac-e255b8dbde8c,unknown-quiet,unknown,unknown,quiet,no,0,0,0,0,
+01a12519-eefd-79c1-9753-9a7021d7c185,unknown-quiet,unknown,unknown,quiet,no,0,1,0,0,
+01a1251a-ed43-7fd2-a4a8-d4b12aa7e961,unknown-quiet,unknown,unknown,quiet,no,0,0,0,0,
+01a1251d-357f-7512-a05b-78df1dfc4981,unknown-quiet,unknown,unknown,quiet,no,0,0,1,0,
+01a15889-cfa5-7fa3-813d-360183fabfc6,unknown-quiet,unknown,unknown,quiet,no,0,0,0,0,
+01a1588b-ea15-7de1-92ec-714eff7aa07e,unknown-quiet,unknown,unknown,quiet,no,0,0,0,0,
+01a1588c-f643-70a2-af0e-9d37aeb78bb0,unknown-quiet,unknown,unknown,quiet,no,0,0,0,0,
+01a1588e-b18e-73e1-b3c2-c7994390b337,unknown-quiet,unknown,unknown,quiet,no,0,0,0,0,token: bot silent after Bulbul 400, fixed 618c329
+01a15890-dae5-7431-bab7-773817843b77,unknown-quiet,unknown,unknown,quiet,no,0,0,0,0,token: bot silent after Bulbul 400, fixed 618c329
+01a15891-f5aa-7d33-9391-3a3b3d0903c9,unknown-quiet,unknown,unknown,quiet,no,0,0,0,0,token: bot silent after Bulbul 400, fixed 618c329
+01a158ba-c369-7ce1-b9f4-1706521bd70d,unknown-quiet,unknown,unknown,quiet,no,0,0,0,0,token: bot silent after Bulbul 400, fixed 618c329
+01a158c2-1f7d-7b61-a531-3a9216a34c4f,unknown-quiet,unknown,unknown,quiet,no,0,0,0,0,token: owner says speech choppy
+01a158c4-5380-7fb3-88b4-f58ebc820ef5,unknown-quiet,unknown,unknown,quiet,no,1,1,0,0,sil400: winner review call
+01a158c6-6f44-7b73-93a2-6dfd74a2a73c,unknown-speaker,unknown,unknown,speaker,yes,0,0,0,0,sil400: speakerphone echo case, 0 self-interruptions

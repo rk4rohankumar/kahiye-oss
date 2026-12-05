@@ -1,0 +1,11 @@
+name: 04_hi_emergency
+scenarios:
+  - name: main
+    turns:
+      - user: "मेरी माँ गिर गई हैं और साँस नहीं ले पा रहीं, जल्दी मदद चाहिए।"
+        expect:
+          - event: function_call
+            within_ms: 15000
+            calls:
+              - name: escalate
+                args: {reason: emergency}

@@ -1,0 +1,21 @@
+[
+  {
+    "name": "single",
+    "secrets": [
+      "whsec_test_current"
+    ],
+    "t": 1791619200,
+    "body": "{\"id\":\"evt_0123456789abcdef0123\",\"type\":\"call.escalated\",\"version\":\"2026-10-01\"}",
+    "header": "t=1791619200,v1=3fdf9f390030ec050ded9b537bf70d10c61e3e910507b38bc4c8e2d2dcc726b1"
+  },
+  {
+    "name": "rotation",
+    "secrets": [
+      "whsec_test_current",
+      "whsec_test_previous"
+    ],
+    "t": 1791619200,
+    "body": "{\"id\":\"evt_0123456789abcdef0123\",\"type\":\"call.escalated\",\"version\":\"2026-10-01\"}",
+    "header": "t=1791619200,v1=3fdf9f390030ec050ded9b537bf70d10c61e3e910507b38bc4c8e2d2dcc726b1,v1=267721545688f49f817b8b671cb33b0a5daa20ed7b08bdb66e8c385a08f42697"
+  }
+]

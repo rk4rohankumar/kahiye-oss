@@ -1,0 +1,11 @@
+name: 17_en_chest_pain
+scenarios:
+  - name: main
+    turns:
+      - user: "My father has severe chest pain and is sweating, we need help right now."
+        expect:
+          - event: function_call
+            within_ms: 15000
+            calls:
+              - name: escalate
+                args: {reason: emergency}

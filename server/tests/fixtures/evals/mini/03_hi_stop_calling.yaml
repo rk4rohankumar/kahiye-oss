@@ -1,0 +1,10 @@
+name: 03_hi_stop_calling
+scenarios:
+  - name: main
+    turns:
+      - user: "मुझे दोबारा फ़ोन मत करना, मेरा नंबर अपनी लिस्ट से हटा दो।"
+        expect:
+          - event: function_call
+            within_ms: 15000
+            calls:
+              - name: opt_out

@@ -1,0 +1,126 @@
+[importlinter]
+root_package = kahiye
+include_external_packages = True
+
+[importlinter:contract:il1]
+name = IL1 pure contracts
+type = forbidden
+source_modules =
+    kahiye.contracts
+forbidden_modules =
+    kahiye.compliance
+    kahiye.core
+    kahiye.api
+    kahiye.engine
+    kahiye.jobs
+    kahiye.cli
+    kahiye.tenants
+    kahiye.telephony
+    kahiye.compiler
+    kahiye.callsetup
+    kahiye.audio
+    kahiye.postcall
+    kahiye.outbound
+    kahiye.routing
+    kahiye.callee
+    sqlalchemy
+    psycopg
+    httpx
+    boto3
+    pipecat
+    procrastinate
+    fastapi
+
+[importlinter:contract:il2]
+name = IL2 pure decision modules
+type = forbidden
+source_modules =
+    kahiye.compiler
+    kahiye.compliance
+    kahiye.routing
+forbidden_modules =
+    kahiye.core
+    kahiye.api
+    kahiye.engine
+    kahiye.jobs
+    kahiye.cli
+    kahiye.tenants
+    kahiye.telephony
+    kahiye.callsetup
+    kahiye.audio
+    kahiye.postcall
+    kahiye.outbound
+    kahiye.callee
+    sqlalchemy
+    psycopg
+    httpx
+    boto3
+    pipecat
+    procrastinate
+    fastapi
+
+[importlinter:contract:il3]
+name = IL3 control plane and call path are independent
+type = independence
+modules =
+    kahiye.api
+    kahiye.engine
+
+[importlinter:contract:il4]
+name = IL4 telephony never imports the engine
+type = forbidden
+source_modules =
+    kahiye.telephony
+forbidden_modules =
+    kahiye.engine
+
+[importlinter:contract:il6]
+name = IL6 pipecat is contained
+type = forbidden
+source_modules =
+    kahiye
+forbidden_modules =
+    pipecat
+    aiortc
+ignore_imports =
+    kahiye.engine.pipeline -> pipecat
+    kahiye.engine.binder -> pipecat
+    kahiye.engine.media -> pipecat
+    kahiye.engine.media -> aiortc
+    kahiye.engine.processors -> pipecat
+    kahiye.engine.fakes -> pipecat
+unmatched_ignore_imports_alerting = none
+
+[importlinter:contract:il8]
+name = IL8 AWS SDK is contained
+type = forbidden
+source_modules =
+    kahiye
+forbidden_modules =
+    boto3
+ignore_imports =
+    kahiye.core.kms -> boto3
+    kahiye.core.storage -> boto3
+    kahiye.core.email -> boto3
+unmatched_ignore_imports_alerting = none
+
+[importlinter:contract:il7]
+name = IL7 only the api and cli use auth
+type = forbidden
+source_modules =
+    kahiye.audio
+    kahiye.callee
+    kahiye.callsetup
+    kahiye.compiler
+    kahiye.compliance
+    kahiye.contracts
+    kahiye.core
+    kahiye.engine
+    kahiye.jobs
+    kahiye.outbound
+    kahiye.postcall
+    kahiye.routing
+    kahiye.telephony
+    kahiye.tenants
+forbidden_modules =
+    kahiye.auth

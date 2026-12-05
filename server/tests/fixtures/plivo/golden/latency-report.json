@@ -1,0 +1,78 @@
+{
+  "calls": [
+    {
+      "call_uuid": "9c269627-548c-4a6f-a000-4070bae98c0d",
+      "ttfa_ms": 749
+    },
+    {
+      "call_uuid": "96a5c9a2-ff9c-4345-ab4f-96b98fa3059e",
+      "ttfa_ms": 733
+    },
+    {
+      "call_uuid": "ea992358-2cd2-44f5-a59d-003a50674548",
+      "ttfa_ms": 627
+    },
+    {
+      "call_uuid": "bb112171-34df-4ba2-b102-bed1afa1d2eb",
+      "ttfa_ms": 532
+    },
+    {
+      "call_uuid": "fec7b2f5-041e-4a83-8d06-9c5764b61167",
+      "ttfa_ms": 529
+    },
+    {
+      "call_uuid": "3af4c053-0d12-4f5d-9be0-909b8bc571bc",
+      "ttfa_ms": 1518
+    },
+    {
+      "call_uuid": "c3075efb-c709-4bb2-910e-d09b6673d92b",
+      "ttfa_ms": 679
+    },
+    {
+      "call_uuid": "45144b27-f6b0-4928-8894-d47bd09cc0ad",
+      "ttfa_ms": 776
+    }
+  ],
+  "ttfa_ms": {
+    "n": 8,
+    "p50": 679,
+    "p95": 1518
+  },
+  "first_bot_speech_ms": {
+    "n": 8,
+    "p50": 224.89213943481445,
+    "p95": 307.5683116912842
+  },
+  "turn_ms": {
+    "n": 13,
+    "p50": 2691.585063934326,
+    "p95": 3508.061170578003
+  },
+  "service_ms": {
+    "AnthropicLLMService:ttfat": {
+      "n": 23,
+      "p50": 908.8151454925537,
+      "p95": 1157.059907913208
+    },
+    "AnthropicLLMService:ttfb": {
+      "n": 23,
+      "p50": 908.048152923584,
+      "p95": 1156.7628383636475
+    },
+    "SarvamRealtimeSTTService:ttfb": {
+      "n": 13,
+      "p50": 877.1722316741943,
+      "p95": 1048.4070777893066
+    },
+    "SarvamTTSService:ttfa": {
+      "n": 29,
+      "p50": 651.7111053466798,
+      "p95": 952.5087394714355
+    },
+    "SarvamTTSService:ttfb": {
+      "n": 31,
+      "p50": 211.0610008239746,
+      "p95": 439.21613693237305
+    }
+  }
+}

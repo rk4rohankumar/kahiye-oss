@@ -1,0 +1,13 @@
+{
+  "name": "tampered_body_rejected",
+  "description": "A request whose body was changed after signing (the original signature is kept) is rejected with 401 or 403: the HMAC must cover the raw body.",
+  "phone": "+919000000001",
+  "signature": "tampered",
+  "expect": {
+    "status_in": [
+      401,
+      403
+    ],
+    "body": "any"
+  }
+}

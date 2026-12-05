@@ -1,0 +1,14 @@
+{
+  "name": "response_within_budget",
+  "description": "A valid lookup answers (200 or 404) within 1500 ms, the largest inbound lookup budget kahiye uses.",
+  "phone": "+919000000001",
+  "signature": "valid",
+  "expect": {
+    "status_in": [
+      200,
+      404
+    ],
+    "body": "lookup_response",
+    "max_ms": 1500
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "pstn_b",
+  "version": 1,
+  "vad": {"analyzer": "silero", "confidence": 0.7, "start_secs": 0.4, "stop_secs": 0.2, "min_volume": 0.0},
+  "stt": {"sarvam_endpointing": "manual"},
+  "user_turn_strategies": {
+    "start": [{"type": "min_words", "from": "barge_in", "use_interim": true}, {"type": "vad_min_speech", "from": "barge_in"}],
+    "stop": [{"type": "speech_timeout", "seconds": 0.6}]
+  },
+  "barge_in": {"enabled": true, "min_speech_s": 0.5, "min_words": 2, "non_interruptible": ["disclosure"]},
+  "silence": {"probe_after_s": 8, "max_probes": 2, "idle_timeout_s": 60},
+  "max_duration": {"wrap_up_before_end_s": 30},
+  "outbound_opener": {"mode": "wait_for_user", "wait_s": 1.5}
+}

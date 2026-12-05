@@ -1,0 +1,4 @@
+api: uv run --directory server kahiye serve --role api
+engine: uv run --directory server kahiye serve --role engine
+worker: uv run --directory server kahiye serve --role worker
+web: yarn --cwd web dev

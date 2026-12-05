@@ -1,0 +1,4 @@
+# serializer version: 1
+# name: test_outbound_answer_binds_and_streams_to_the_slot_replica[outbound_stream.xml]
+  '<?xml version="1.0" encoding="UTF-8"?><Response><Stream bidirectional="true" keepCallAlive="true" audioTrack="inbound" contentType="audio/x-mulaw;rate=8000" streamTimeout="660" statusCallbackUrl="https://voice.example.test/plivo/stream-status/v1.TOKEN.MAC" statusCallbackMethod="POST">wss://voice.example.test/ws/plivo/h2a/v1.TOKEN.MAC</Stream></Response>'
+# ---

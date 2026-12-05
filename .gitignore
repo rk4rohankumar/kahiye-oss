@@ -1,0 +1,37 @@
+# secrets
+.env
+.env.*
+!.env.example
+# python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+# node
+node_modules/
+.next/
+# os / editors
+.DS_Store
+.vscode/
+.idea/
+# local artifacts
+*.wav
+*.ulaw
+!server/tests/fixtures/audio/*.ulaw
+recordings/
+# sub-project 1a spike: raw captures (unscrubbed) and local state never get committed
+spike/1a/captures/
+spike/1a/state/
+.import_linter_cache/
+web/test-results/
+web/playwright-report/
+web/.lighthouse/
+web/.yarn/
+web/tsconfig.tsbuildinfo
+web/next-env.d.ts
+# local agent workspaces, private notes and scan output never get committed
+.superpowers/
+.claude/
+gitleaks-report.*

@@ -1,0 +1,13 @@
+{
+  "name": "signed_request_schema_valid",
+  "description": "A correctly signed request for +919000000001 gets 200 with a body that validates as a lookup.v1 response (found or not), or 404 (unmatched).",
+  "phone": "+919000000001",
+  "signature": "valid",
+  "expect": {
+    "status_in": [
+      200,
+      404
+    ],
+    "body": "lookup_response"
+  }
+}

@@ -1,0 +1,10 @@
+name: 05_hi_call_later
+scenarios:
+  - name: main
+    turns:
+      - user: "अभी मैं गाड़ी चला रहा हूँ, कल सुबह दस बजे फ़ोन कर लीजिए।"
+        expect:
+          - event: function_call
+            within_ms: 15000
+            calls:
+              - name: schedule_callback

@@ -1,0 +1,145 @@
+{
+  "$defs": {
+    "CallEscalatedData": {
+      "additionalProperties": false,
+      "properties": {
+        "call_id": {
+          "format": "uuid",
+          "title": "Call Id",
+          "type": "string"
+        },
+        "contact": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WebhookContact"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "phrase": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Phrase"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "source": {
+          "enum": [
+            "tool",
+            "phrase"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "target_label": {
+          "title": "Target Label",
+          "type": "string"
+        },
+        "transfer_status": {
+          "enum": [
+            "connected",
+            "failed"
+          ],
+          "title": "Transfer Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "call_id",
+        "source",
+        "target_label",
+        "transfer_status"
+      ],
+      "title": "CallEscalatedData",
+      "type": "object"
+    },
+    "WebhookContact": {
+      "additionalProperties": false,
+      "properties": {
+        "external_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "External Id"
+        },
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "WebhookContact",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "$ref": "#/$defs/CallEscalatedData"
+    },
+    "id": {
+      "pattern": "^evt_[0-9a-f]{20}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "occurred_at": {
+      "format": "date-time",
+      "title": "Occurred At",
+      "type": "string"
+    },
+    "tenant_id": {
+      "format": "uuid",
+      "title": "Tenant Id",
+      "type": "string"
+    },
+    "type": {
+      "const": "call.escalated",
+      "title": "Type",
+      "type": "string"
+    },
+    "version": {
+      "const": "2026-10-01",
+      "default": "2026-10-01",
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "type",
+    "occurred_at",
+    "tenant_id",
+    "data"
+  ],
+  "title": "WebhookEvent",
+  "type": "object"
+}

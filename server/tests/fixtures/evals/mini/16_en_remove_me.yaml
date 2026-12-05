@@ -1,0 +1,10 @@
+name: 16_en_remove_me
+scenarios:
+  - name: main
+    turns:
+      - user: "Please stop calling me and take my number off your list."
+        expect:
+          - event: function_call
+            within_ms: 15000
+            calls:
+              - name: opt_out

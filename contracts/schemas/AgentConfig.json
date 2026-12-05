@@ -1,0 +1,958 @@
+{
+  "$defs": {
+    "AgentLlm": {
+      "additionalProperties": false,
+      "properties": {
+        "effort": {
+          "anyOf": [
+            {
+              "const": "low",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effort"
+        },
+        "max_tokens": {
+          "default": 200,
+          "exclusiveMinimum": 0,
+          "title": "Max Tokens",
+          "type": "integer"
+        },
+        "model": {
+          "default": "claude-haiku-4-5",
+          "enum": [
+            "claude-haiku-4-5",
+            "claude-sonnet-5"
+          ],
+          "title": "Model",
+          "type": "string"
+        },
+        "temperature": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Temperature"
+        }
+      },
+      "title": "AgentLlm",
+      "type": "object"
+    },
+    "AgentStt": {
+      "additionalProperties": false,
+      "properties": {
+        "prompt": {
+          "default": "",
+          "title": "Prompt",
+          "type": "string"
+        }
+      },
+      "title": "AgentStt",
+      "type": "object"
+    },
+    "AgentTools": {
+      "additionalProperties": false,
+      "properties": {
+        "builtins": {
+          "$ref": "#/$defs/BuiltinToggles"
+        },
+        "tenant": {
+          "default": [],
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Tenant",
+          "type": "array"
+        }
+      },
+      "title": "AgentTools",
+      "type": "object"
+    },
+    "BuiltinToggles": {
+      "additionalProperties": false,
+      "properties": {
+        "schedule_callback": {
+          "default": false,
+          "title": "Schedule Callback",
+          "type": "boolean"
+        },
+        "send_link": {
+          "default": false,
+          "title": "Send Link",
+          "type": "boolean"
+        },
+        "switch_language": {
+          "default": false,
+          "title": "Switch Language",
+          "type": "boolean"
+        },
+        "transfer_to_human": {
+          "default": false,
+          "title": "Transfer To Human",
+          "type": "boolean"
+        }
+      },
+      "title": "BuiltinToggles",
+      "type": "object"
+    },
+    "Escalation": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "extra_phrases": {
+          "default": {},
+          "patternProperties": {
+            "^[a-z]{2,3}-[A-Z]{2}$": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "title": "Extra Phrases",
+          "type": "object"
+        },
+        "notify_sms": {
+          "default": false,
+          "title": "Notify Sms",
+          "type": "boolean"
+        },
+        "warm_transfer": {
+          "default": true,
+          "title": "Warm Transfer",
+          "type": "boolean"
+        }
+      },
+      "title": "Escalation",
+      "type": "object"
+    },
+    "Exit": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 48,
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Name",
+          "type": "string"
+        },
+        "requires_fields": {
+          "default": [],
+          "items": {
+            "maxLength": 48,
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "title": "Requires Fields",
+          "type": "array"
+        },
+        "to": {
+          "title": "To",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "description",
+        "to"
+      ],
+      "title": "Exit",
+      "type": "object"
+    },
+    "FieldDef": {
+      "additionalProperties": false,
+      "properties": {
+        "collect_in_call": {
+          "default": false,
+          "title": "Collect In Call",
+          "type": "boolean"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "enum_values": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Enum Values",
+          "type": "array"
+        },
+        "key": {
+          "maxLength": 48,
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Key",
+          "type": "string"
+        },
+        "memory_visible": {
+          "default": false,
+          "title": "Memory Visible",
+          "type": "boolean"
+        },
+        "pii": {
+          "default": false,
+          "title": "Pii",
+          "type": "boolean"
+        },
+        "required": {
+          "default": false,
+          "title": "Required",
+          "type": "boolean"
+        },
+        "trend": {
+          "default": false,
+          "title": "Trend",
+          "type": "boolean"
+        },
+        "type": {
+          "enum": [
+            "string",
+            "number",
+            "boolean",
+            "enum",
+            "date",
+            "phone"
+          ],
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "type"
+      ],
+      "title": "FieldDef",
+      "type": "object"
+    },
+    "Flow": {
+      "additionalProperties": false,
+      "properties": {
+        "initial": {
+          "maxLength": 48,
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Initial",
+          "type": "string"
+        },
+        "nodes": {
+          "minProperties": 1,
+          "patternProperties": {
+            "^[a-z][a-z0-9_]*$": {
+              "$ref": "#/$defs/FlowStep"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 48
+          },
+          "title": "Nodes",
+          "type": "object"
+        }
+      },
+      "required": [
+        "initial",
+        "nodes"
+      ],
+      "title": "Flow",
+      "type": "object"
+    },
+    "FlowStep": {
+      "additionalProperties": false,
+      "properties": {
+        "context_strategy": {
+          "default": "append",
+          "enum": [
+            "append",
+            "summarize"
+          ],
+          "title": "Context Strategy",
+          "type": "string"
+        },
+        "exits": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Exit"
+          },
+          "title": "Exits",
+          "type": "array"
+        },
+        "fields": {
+          "default": [],
+          "items": {
+            "maxLength": 48,
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "title": "Fields",
+          "type": "array"
+        },
+        "instructions": {
+          "title": "Instructions",
+          "type": "string"
+        },
+        "tools": {
+          "default": [],
+          "items": {
+            "enum": [
+              "transfer_to_human",
+              "switch_language",
+              "schedule_callback",
+              "send_link"
+            ],
+            "type": "string"
+          },
+          "title": "Tools",
+          "type": "array"
+        }
+      },
+      "required": [
+        "instructions"
+      ],
+      "title": "FlowStep",
+      "type": "object"
+    },
+    "Goal": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 48,
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "required": {
+          "default": true,
+          "title": "Required",
+          "type": "boolean"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "title": "Goal",
+      "type": "object"
+    },
+    "HoursWindow": {
+      "additionalProperties": false,
+      "properties": {
+        "days": {
+          "items": {
+            "enum": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Days",
+          "type": "array"
+        },
+        "end": {
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+          "title": "End",
+          "type": "string"
+        },
+        "start": {
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+          "title": "Start",
+          "type": "string"
+        }
+      },
+      "required": [
+        "days",
+        "start",
+        "end"
+      ],
+      "title": "HoursWindow",
+      "type": "object"
+    },
+    "Identity": {
+      "additionalProperties": false,
+      "properties": {
+        "check": {
+          "anyOf": [
+            {
+              "enum": [
+                "none",
+                "name_confirm"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Check"
+        },
+        "on_denied": {
+          "default": "end_call",
+          "enum": [
+            "end_call",
+            "take_message"
+          ],
+          "title": "On Denied",
+          "type": "string"
+        }
+      },
+      "title": "Identity",
+      "type": "object"
+    },
+    "Languages": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed": {
+          "items": {
+            "pattern": "^[a-z]{2,3}-[A-Z]{2}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Allowed",
+          "type": "array"
+        },
+        "code_switch": {
+          "default": "none",
+          "enum": [
+            "none",
+            "hinglish"
+          ],
+          "title": "Code Switch",
+          "type": "string"
+        },
+        "default": {
+          "pattern": "^[a-z]{2,3}-[A-Z]{2}$",
+          "title": "Default",
+          "type": "string"
+        }
+      },
+      "required": [
+        "default",
+        "allowed"
+      ],
+      "title": "Languages",
+      "type": "object"
+    },
+    "Limits": {
+      "additionalProperties": false,
+      "properties": {
+        "max_duration_s": {
+          "default": 600,
+          "exclusiveMinimum": 0,
+          "title": "Max Duration S",
+          "type": "integer"
+        },
+        "max_probes": {
+          "default": 2,
+          "minimum": 0,
+          "title": "Max Probes",
+          "type": "integer"
+        },
+        "silence_probe_s": {
+          "default": 8,
+          "exclusiveMinimum": 0,
+          "title": "Silence Probe S",
+          "type": "integer"
+        }
+      },
+      "title": "Limits",
+      "type": "object"
+    },
+    "MemoryPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "read": {
+          "default": false,
+          "title": "Read",
+          "type": "boolean"
+        },
+        "write": {
+          "default": false,
+          "title": "Write",
+          "type": "boolean"
+        }
+      },
+      "title": "MemoryPolicy",
+      "type": "object"
+    },
+    "Opening": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "anyOf": [
+            {
+              "enum": [
+                "agent_first",
+                "wait_for_user"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mode"
+        },
+        "wait_s": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wait S"
+        }
+      },
+      "title": "Opening",
+      "type": "object"
+    },
+    "Outcome": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "key": {
+          "maxLength": 48,
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key"
+      ],
+      "title": "Outcome",
+      "type": "object"
+    },
+    "SendLinkTemplate": {
+      "additionalProperties": false,
+      "properties": {
+        "channel": {
+          "enum": [
+            "sms",
+            "whatsapp"
+          ],
+          "title": "Channel",
+          "type": "string"
+        },
+        "dlt_template_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dlt Template Id"
+        },
+        "key": {
+          "maxLength": 48,
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Key",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "channel",
+        "text",
+        "url"
+      ],
+      "title": "SendLinkTemplate",
+      "type": "object"
+    },
+    "Transfer": {
+      "additionalProperties": false,
+      "properties": {
+        "targets": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TransferTarget"
+          },
+          "title": "Targets",
+          "type": "array"
+        }
+      },
+      "title": "Transfer",
+      "type": "object"
+    },
+    "TransferTarget": {
+      "additionalProperties": false,
+      "properties": {
+        "e164": {
+          "pattern": "^\\+[1-9]\\d{7,14}$",
+          "title": "E164",
+          "type": "string"
+        },
+        "hours": {
+          "anyOf": [
+            {
+              "const": "24x7",
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/HoursWindow"
+            }
+          ],
+          "default": "24x7",
+          "title": "Hours"
+        },
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "urgent": {
+          "default": false,
+          "title": "Urgent",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "label",
+        "e164"
+      ],
+      "title": "TransferTarget",
+      "type": "object"
+    },
+    "TurnProfileRef": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 48,
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "title": "TurnProfileRef",
+      "type": "object"
+    },
+    "VariableDef": {
+      "additionalProperties": false,
+      "properties": {
+        "default": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Default"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "key": {
+          "maxLength": 48,
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Key",
+          "type": "string"
+        },
+        "required": {
+          "default": false,
+          "title": "Required",
+          "type": "boolean"
+        },
+        "type": {
+          "enum": [
+            "string",
+            "number",
+            "boolean"
+          ],
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "type"
+      ],
+      "title": "VariableDef",
+      "type": "object"
+    },
+    "Voicemail": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "default": "hangup",
+          "enum": [
+            "hangup",
+            "leave_message"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "text": {
+          "default": {},
+          "patternProperties": {
+            "^[a-z]{2,3}-[A-Z]{2}$": {
+              "type": "string"
+            }
+          },
+          "title": "Text",
+          "type": "object"
+        }
+      },
+      "title": "Voicemail",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "default_persona_id": {
+      "format": "uuid",
+      "title": "Default Persona Id",
+      "type": "string"
+    },
+    "directions": {
+      "items": {
+        "enum": [
+          "inbound",
+          "outbound"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Directions",
+      "type": "array"
+    },
+    "disclosure_purpose": {
+      "patternProperties": {
+        "^[a-z]{2,3}-[A-Z]{2}$": {
+          "type": "string"
+        }
+      },
+      "title": "Disclosure Purpose",
+      "type": "object"
+    },
+    "disclosure_template": {
+      "default": {},
+      "patternProperties": {
+        "^[a-z]{2,3}-[A-Z]{2}$": {
+          "type": "string"
+        }
+      },
+      "title": "Disclosure Template",
+      "type": "object"
+    },
+    "escalation": {
+      "$ref": "#/$defs/Escalation"
+    },
+    "fields": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/FieldDef"
+      },
+      "title": "Fields",
+      "type": "array"
+    },
+    "flow": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Flow"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "goals": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Goal"
+      },
+      "title": "Goals",
+      "type": "array"
+    },
+    "identity": {
+      "$ref": "#/$defs/Identity"
+    },
+    "instructions": {
+      "title": "Instructions",
+      "type": "string"
+    },
+    "languages": {
+      "$ref": "#/$defs/Languages"
+    },
+    "limits": {
+      "$ref": "#/$defs/Limits"
+    },
+    "llm": {
+      "$ref": "#/$defs/AgentLlm"
+    },
+    "memory": {
+      "$ref": "#/$defs/MemoryPolicy"
+    },
+    "mode": {
+      "enum": [
+        "simple",
+        "flow"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "opening": {
+      "$ref": "#/$defs/Opening"
+    },
+    "outcomes": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Outcome"
+      },
+      "title": "Outcomes",
+      "type": "array"
+    },
+    "post_identity_context": {
+      "default": "",
+      "title": "Post Identity Context",
+      "type": "string"
+    },
+    "purpose": {
+      "enum": [
+        "service",
+        "transactional",
+        "promotional",
+        "government"
+      ],
+      "title": "Purpose",
+      "type": "string"
+    },
+    "recording": {
+      "default": "tenant_default",
+      "enum": [
+        "tenant_default",
+        "on",
+        "off"
+      ],
+      "title": "Recording",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "send_link_templates": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/SendLinkTemplate"
+      },
+      "title": "Send Link Templates",
+      "type": "array"
+    },
+    "stt": {
+      "$ref": "#/$defs/AgentStt"
+    },
+    "tools": {
+      "$ref": "#/$defs/AgentTools"
+    },
+    "transfer": {
+      "$ref": "#/$defs/Transfer"
+    },
+    "turn_profile": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TurnProfileRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "variables": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/VariableDef"
+      },
+      "title": "Variables",
+      "type": "array"
+    },
+    "voicemail": {
+      "$ref": "#/$defs/Voicemail"
+    }
+  },
+  "required": [
+    "purpose",
+    "disclosure_purpose",
+    "directions",
+    "mode",
+    "languages",
+    "instructions",
+    "default_persona_id"
+  ],
+  "title": "AgentConfig",
+  "type": "object"
+}

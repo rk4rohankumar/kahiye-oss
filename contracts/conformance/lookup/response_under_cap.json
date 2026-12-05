@@ -1,0 +1,14 @@
+{
+  "name": "response_under_cap",
+  "description": "A valid lookup response (200 or 404) body is at most 32768 bytes.",
+  "phone": "+919000000001",
+  "signature": "valid",
+  "expect": {
+    "status_in": [
+      200,
+      404
+    ],
+    "body": "lookup_response",
+    "max_bytes": 32768
+  }
+}

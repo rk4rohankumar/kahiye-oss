@@ -1,0 +1,8 @@
+node_modules
+.next
+.yarn
+test-results
+playwright-report
+.lighthouse
+tests
+.env*

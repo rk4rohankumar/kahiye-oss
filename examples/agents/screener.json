@@ -1,0 +1,61 @@
+{
+  "slug": "screener",
+  "name": "Screener",
+  "config": {
+    "purpose": "service",
+    "disclosure_purpose": {
+      "hi-IN": "delivery partner ki job ke liye ek chhoti screening",
+      "en-IN": "a short screening for a delivery partner job"
+    },
+    "directions": ["inbound", "outbound"],
+    "mode": "flow",
+    "languages": {"default": "hi-IN", "allowed": ["hi-IN", "en-IN"], "code_switch": "hinglish"},
+    "instructions": "You are screening candidates for a delivery partner job. Ask one question at a time, keep replies short and never promise a job.",
+    "flow": {
+      "initial": "intro",
+      "nodes": {
+        "intro": {
+          "instructions": "Say in one sentence that this is a three-question screening and ask whether now is a good time.",
+          "exits": [{"name": "next", "description": "The caller agrees to continue now", "to": "experience"}]
+        },
+        "experience": {
+          "instructions": "Ask how many years of delivery or driving experience they have and save the number.",
+          "fields": ["years_experience"],
+          "exits": [
+            {
+              "name": "next",
+              "description": "Their years of experience are saved",
+              "to": "availability",
+              "requires_fields": ["years_experience"]
+            },
+            {"name": "message", "description": "The caller would rather leave a message", "to": "take_message"}
+          ]
+        },
+        "availability": {
+          "instructions": "Ask from which date they can start and save it, then thank them and end the call.",
+          "fields": ["available_from"]
+        }
+      }
+    },
+    "fields": [
+      {
+        "key": "years_experience",
+        "type": "number",
+        "description": "Years of delivery or driving experience",
+        "required": true,
+        "collect_in_call": true
+      },
+      {
+        "key": "available_from",
+        "type": "date",
+        "description": "The first date they can start",
+        "collect_in_call": true
+      }
+    ],
+    "outcomes": [
+      {"key": "screened", "description": "All three questions were answered"},
+      {"key": "message_left", "description": "The caller left a message instead"}
+    ],
+    "turn_profile": null
+  }
+}

@@ -1,0 +1,10 @@
+name: 01_hi_bye
+scenarios:
+  - name: main
+    turns:
+      - user: "बस इतना ही था, धन्यवाद। अब फ़ोन रखती हूँ।"
+        expect:
+          - event: function_call
+            within_ms: 15000
+            calls:
+              - name: end_call

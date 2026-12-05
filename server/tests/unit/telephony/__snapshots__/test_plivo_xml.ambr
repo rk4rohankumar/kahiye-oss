@@ -1,0 +1,22 @@
+# serializer version: 1
+# name: test_busy_xml_snapshot
+  '<?xml version="1.0" encoding="UTF-8"?><Response><Dial callerId="919000000001"><Number>919000000003</Number></Dial></Response>'
+# ---
+# name: test_busy_xml_snapshot_with_play
+  '<?xml version="1.0" encoding="UTF-8"?><Response><Play>https://media.example.test/plivo/media/v1.TOKEN.MAC</Play><Dial callerId="919000000001"><Number>919000000003</Number></Dial></Response>'
+# ---
+# name: test_fallback_xml_snapshot[with-play]
+  '<?xml version="1.0" encoding="UTF-8"?><Response><Play>https://fallback.example.test/00000000-0000-4000-8000-000000000009/fallback/hi-IN.wav</Play><Dial callerId="919000000001"><Number>919000000003</Number></Dial></Response>'
+# ---
+# name: test_fallback_xml_snapshot[without-play]
+  '<?xml version="1.0" encoding="UTF-8"?><Response><Dial callerId="919000000001"><Number>919000000003</Number></Dial></Response>'
+# ---
+# name: test_hangup_xml_snapshot
+  '<?xml version="1.0" encoding="UTF-8"?><Response><Hangup/></Response>'
+# ---
+# name: test_inbound_stream_xml_snapshot
+  '<?xml version="1.0" encoding="UTF-8"?><Response><Stream bidirectional="true" keepCallAlive="true" audioTrack="inbound" contentType="audio/x-mulaw;rate=8000" streamTimeout="660" statusCallbackUrl="https://voice.example.test/plivo/stream-status/v1.TOKEN.MAC" statusCallbackMethod="POST">wss://voice.example.test/ws/plivo/local/v1.TOKEN.MAC</Stream></Response>'
+# ---
+# name: test_transfer_dial_xml_snapshot
+  '<?xml version="1.0" encoding="UTF-8"?><Response><Dial callerId="919000000001"><Number>919000000005</Number></Dial></Response>'
+# ---

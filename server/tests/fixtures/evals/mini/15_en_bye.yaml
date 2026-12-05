@@ -1,0 +1,10 @@
+name: 15_en_bye
+scenarios:
+  - name: main
+    turns:
+      - user: "That's all I needed, thank you. Goodbye."
+        expect:
+          - event: function_call
+            within_ms: 15000
+            calls:
+              - name: end_call

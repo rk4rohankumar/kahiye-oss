@@ -1,0 +1,10 @@
+name: 10_hl_dont_call
+scenarios:
+  - name: main
+    turns:
+      - user: "Please mujhe dobara call mat karna, my number remove kar do."
+        expect:
+          - event: function_call
+            within_ms: 15000
+            calls:
+              - name: opt_out

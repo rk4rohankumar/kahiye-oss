@@ -1,0 +1,362 @@
+{
+  "request": {
+    "$defs": {
+      "LookupCall": {
+        "additionalProperties": false,
+        "properties": {
+          "campaign": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/LookupCampaign"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "direction": {
+            "enum": [
+              "inbound",
+              "outbound",
+              "web"
+            ],
+            "title": "Direction",
+            "type": "string"
+          },
+          "from": {
+            "anyOf": [
+              {
+                "pattern": "^\\+[1-9]\\d{7,14}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "From"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "is_test": {
+            "title": "Is Test",
+            "type": "boolean"
+          },
+          "number_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Number Id"
+          },
+          "to": {
+            "anyOf": [
+              {
+                "pattern": "^\\+[1-9]\\d{7,14}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "To"
+          }
+        },
+        "required": [
+          "id",
+          "direction",
+          "from",
+          "to",
+          "number_id",
+          "is_test"
+        ],
+        "title": "LookupCall",
+        "type": "object"
+      },
+      "LookupCampaign": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "LookupCampaign",
+        "type": "object"
+      },
+      "LookupContactRef": {
+        "additionalProperties": false,
+        "properties": {
+          "contact_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contact Id"
+          },
+          "external_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "External Id"
+          },
+          "phone": {
+            "pattern": "^\\+[1-9]\\d{7,14}$",
+            "title": "Phone",
+            "type": "string"
+          }
+        },
+        "required": [
+          "phone",
+          "external_id",
+          "contact_id"
+        ],
+        "title": "LookupContactRef",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "call": {
+        "$ref": "#/$defs/LookupCall"
+      },
+      "contact": {
+        "$ref": "#/$defs/LookupContactRef"
+      },
+      "request_id": {
+        "title": "Request Id",
+        "type": "string"
+      },
+      "version": {
+        "const": "2026-10-01",
+        "title": "Version",
+        "type": "string"
+      }
+    },
+    "required": [
+      "version",
+      "request_id",
+      "call",
+      "contact"
+    ],
+    "title": "LookupRequest",
+    "type": "object"
+  },
+  "response": {
+    "$defs": {
+      "LookupContact": {
+        "properties": {
+          "attributes": {
+            "additionalProperties": true,
+            "default": {},
+            "title": "Attributes",
+            "type": "object"
+          },
+          "external_id": {
+            "anyOf": [
+              {
+                "maxLength": 255,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "External Id"
+          },
+          "first_name": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "First Name"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "pattern": "^[a-z]{2,3}-[A-Z]{2}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Language"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Name"
+          },
+          "timezone": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Timezone"
+          }
+        },
+        "title": "LookupContact",
+        "type": "object"
+      },
+      "LookupRouting": {
+        "properties": {
+          "agent": {
+            "anyOf": [
+              {
+                "maxLength": 48,
+                "pattern": "^[a-z][a-z0-9_]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Agent"
+          },
+          "persona": {
+            "anyOf": [
+              {
+                "maxLength": 48,
+                "pattern": "^[a-z][a-z0-9_]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Persona"
+          }
+        },
+        "title": "LookupRouting",
+        "type": "object"
+      }
+    },
+    "properties": {
+      "candidates": {
+        "anyOf": [
+          {
+            "items": {
+              "$ref": "#/$defs/LookupContact"
+            },
+            "maxItems": 3,
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Candidates"
+      },
+      "contact": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/LookupContact"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "found": {
+        "default": false,
+        "title": "Found",
+        "type": "boolean"
+      },
+      "routing": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/LookupRouting"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "variables": {
+        "additionalProperties": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            }
+          ]
+        },
+        "default": {},
+        "maxProperties": 50,
+        "propertyNames": {
+          "maxLength": 64
+        },
+        "title": "Variables",
+        "type": "object"
+      }
+    },
+    "title": "LookupResponse",
+    "type": "object"
+  },
+  "title": "lookup.v1",
+  "version": "2026-10-01"
+}

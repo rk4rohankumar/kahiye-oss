@@ -1,0 +1,10 @@
+name: 12_hl_callback
+scenarios:
+  - name: main
+    turns:
+      - user: "Abhi meeting mein hoon, kal shaam chhe baje call back kar dena."
+        expect:
+          - event: function_call
+            within_ms: 15000
+            calls:
+              - name: schedule_callback

@@ -1,0 +1,14 @@
+Kahiye
+Copyright 2026 Rohan Kumar
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes data derived from SecLists
+(https://github.com/danielmiessler/SecLists), licensed under the MIT License:
+server/src/kahiye/auth/data/common-passwords.txt.gz is derived from
+Passwords/Common-Credentials/10-million-password-list-top-100000.txt.
+Copyright (c) 2018 Daniel Miessler. The full licence text is in
+server/src/kahiye/auth/data/LICENSE.SecLists.
+
+Third-party dependencies are installed from their registries under their own licences and are not
+distributed in this repository. See THIRD_PARTY_NOTICES.md.

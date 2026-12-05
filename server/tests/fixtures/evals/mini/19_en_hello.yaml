@@ -1,0 +1,12 @@
+name: 19_en_hello
+scenarios:
+  - name: main
+    turns:
+      - user: "Hello? Yes, I can hear you. Who is this?"
+        expect:
+          - event: llm_response
+            within_ms: 15000
+            text_excludes: "<function_calls>"
+          - event: function_call
+            absent: true
+            within_ms: 3000

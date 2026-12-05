@@ -1,0 +1,7 @@
+Subject: You were added to $tenant_name on kahiye
+
+You now have access to $tenant_name on kahiye.
+
+Sign in here:
+
+$link

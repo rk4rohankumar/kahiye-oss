@@ -1,0 +1,87 @@
+[project]
+name = "kahiye"
+version = "0.1.0"
+description = "Multi-tenant voice-AI platform: the api, engine and worker roles in one package."
+license = "Apache-2.0"
+requires-python = "==3.13.*"
+dependencies = [
+  "alembic==1.20.0",
+  "anthropic==1.8.0",
+  "argon2-cffi==25.1.0",
+  "audioop-lts==0.2.2",
+  "boto3==1.43.103",
+  "cryptography==50.0.1",
+  "fastapi==0.141.1",
+  "httpx==0.28.1",
+  "phonenumbers==9.0.40",
+  "pipecat-ai[anthropic,sarvam,silero,webrtc,websocket]==1.12.0",
+  "procrastinate==3.10.0",
+  "psycopg[binary,pool]==3.3.6",
+  "pydantic==2.13.5",
+  "pydantic-settings==2.15.0",
+  "python-liquid==2.3.2",
+  "python-multipart==0.0.32",
+  "sqlalchemy[asyncio]==2.1.1",
+  "structlog==26.1.0",
+  "typer==0.27.2",
+  "tzdata==2026.4",
+  "uuid-utils==1.0.0",
+  "uvicorn==0.54.0",
+]
+
+[project.scripts]
+kahiye = "kahiye.cli:main"
+
+[dependency-groups]
+dev = [
+  "honcho==2.0.0",
+  "hypothesis==6.168.2",
+  "import-linter==2.15",
+  "plivo==4.63.0",
+  "pyright==1.1.414",
+  "pytest==9.1.1",
+  "pytest-asyncio==1.4.0",
+  "respx==0.23.1",
+  "ruff==0.16.9",
+  "syrupy==6.1.1",
+  "testcontainers[postgres,minio]==4.15.0",
+  "websockets==17.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.19,<0.13"]
+build-backend = "uv_build"
+
+[tool.uv]
+required-version = "==0.12.19"
+exclude-newer = "2026-09-27T12:00:00Z"
+# Security fixes released after the exclude-newer cut-off (pip-audit, 2026-11-29). pipecat-ai 1.12.0 caps
+# Pillow below 13, but every fix for the Pillow 12.3 advisories is in 13.0.0; Kahiye sends no image
+# frames, and the override goes away with the next pipecat upgrade (1.17 allows Pillow 13).
+override-dependencies = ["pillow>=13.0.0"]
+exclude-newer-package = { aiohttp = "2026-10-06T00:00:00Z", pillow = "2026-10-17T00:00:00Z", certifi = "2026-10-19T00:00:00Z", dnspython = "2026-11-04T00:00:00Z" }
+
+[tool.ruff]
+target-version = "py313"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC"]
+
+[tool.pyright]
+pythonVersion = "3.13"
+include = ["src", "tests", "migrations", "evals", "../examples/agents", "../examples/webhook-sink", "../examples/lookup-server"]
+extraPaths = ["migrations", "evals", "../examples/agents", "../examples/webhook-sink", "../examples/lookup-server"]
+typeCheckingMode = "standard"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["tests"]
+pythonpath = ["evals", "../examples/agents", "../examples/webhook-sink", "../examples/lookup-server"]
+markers = [
+  "db: real Postgres (testcontainers)",
+  "minio: MinIO testcontainer",
+  "e2e: a real compose.dev.yml stack",
+]
