@@ -1093,9 +1093,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@pipecat-ai/client-js@npm:1.13.1":
-  version: 1.13.1
-  resolution: "@pipecat-ai/client-js@npm:1.13.1"
+"@pipecat-ai/client-js@npm:1.18.0":
+  version: 1.18.0
+  resolution: "@pipecat-ai/client-js@npm:1.18.0"
   dependencies:
     "@types/events": "npm:^3.0.3"
     bowser: "npm:^2.11.0"
@@ -1103,7 +1103,7 @@ __metadata:
     events: "npm:^3.3.0"
     typed-emitter: "npm:^2.1.0"
     uuid: "npm:^11.1.1"
-  checksum: 10c0/08bb7dd9a624a3316edfd7ceb7389b7f50bdb3fadd1180e62b5dc288d12f6551cb3103b61c8e9cc84742daadc6ee7b0428bceaeb07289b722097a78c4dcc95da
+  checksum: 10c0/2a67206b293109a5de21d1d359d058dc0578c2bdc294b567a07dec016688b979a89e6d605a43376a92a13db532e8bd2e83548dd80246033174763a6a0cfe2cdb
   languageName: node
   linkType: hard
 
@@ -4602,7 +4602,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "kahiye-web@workspace:."
   dependencies:
-    "@pipecat-ai/client-js": "npm:1.13.1"
+    "@pipecat-ai/client-js": "npm:1.18.0"
     "@pipecat-ai/small-webrtc-transport": "npm:1.10.8"
     "@playwright/test": "npm:1.63.0"
     "@tailwindcss/postcss": "npm:4.3.3"
